@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048 Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+
+    <header class="top-bar">
+        <div class="score-box">
+            <div>Счёт</div>
+            <div id="score">0</div>
+        </div>
+
+        <div class="buttons">
+            <button id="btn-new">Новая игра</button>
+            <button id="btn-undo">Отмена</button>
+            <button id="btn-leader">Топ игроков</button>
+        </div>
+    </header>
+
+    <div id="grid" class="grid"></div>
+
+    <!-- Mobile controls -->
+    <div id="mobile-controls" class="mobile-controls" aria-hidden="true">
+        <button data-dir="up" class="mc mc-up">▲</button>
+        <button data-dir="left" class="mc mc-left">◀</button>
+        <button data-dir="right" class="mc mc-right">▶</button>
+        <button data-dir="down" class="mc mc-down">▼</button>
+    </div>
+</div>
+
+<!-- Game Over Modal -->
+<div id="modal" class="modal hidden">
+    <div class="modal-content">
+        <h2 id="modal-title">Игра окончена</h2>
+        <p id="modal-message">Вы не можете сделать ход.</p>
+
+        <div id="name-row" class="name-row">
+            <input id="player-name" type="text" placeholder="Ваше имя" maxlength="20">
+            <button id="save-score">Сохранить</button>
+        </div>
+
+        <p id="saved-message" class="saved-message hidden">Ваш рекорд сохранён!</p>
+
+        <div class="modal-buttons">
+            <button id="modal-restart">Играть снова</button>
+            <button id="modal-close">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<!-- Leaderboard Modal -->
+<div id="leader-modal" class="modal hidden">
+    <div class="modal-content leaderboard">
+        <h2>Таблица лидеров</h2>
+        <table id="leader-table">
+            <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Счёт</th>
+                    <th>Дата</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <button id="leader-close">Закрыть</button>
+    </div>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
